@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Loan Approval Predictor</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+    .container {
+        background: white;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        width: 400px;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        background: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #45a049;
+    }
+
+    .result {
+        margin-top: 15px;
+        text-align: center;
+        font-size: 18px;
+        font-weight: bold;
+    }
+</style>
+
+</head>
+
+<body>
+    <div class="container">
+        <h1>Loan Approval</h1>
+
+    <form action="{{ url_for('predict') }}" method="post">
+
+        <input type="number" name="Applicant_Income" placeholder="Applicant Income" required>
+        <input type="number" name="Coapplicant_Income" placeholder="Coapplicant Income" required>
+        <input type="number" name="Age" placeholder="Age" required>
+        <input type="number" name="Dependents" placeholder="Dependents" required>
+        <input type="number" name="Credit_Score" placeholder="Credit Score" required>
+        <input type="number" name="Existing_Loans" placeholder="Existing Loans" required>
+        <input type="number" step="0.01" name="DTI_Ratio" placeholder="DTI Ratio" required>
+        <input type="number" name="Savings" placeholder="Savings" required>
+        <input type="number" name="Collateral_Value" placeholder="Collateral Value" required>
+        <input type="number" name="Loan_Amount" placeholder="Loan Amount" required>
+        <input type="number" name="Loan_Term" placeholder="Loan Term (months)" required>
+
+        <!-- Categorical fields -->
+        
+        <!-- Employment Status -->
+        <select name="Employment_Status" required>
+            <option value="" disabled selected>Employment Status</option>
+            <option value="Salaried">Salaried</option>
+            <option value="Self-employed">Self-employed</option>
+            <option value="Contract">Contract</option>
+            <option value="Unemployed">Unemployed</option>
+        </select>
+
+        <!-- Marital Status -->
+        <select name="Marital_Status" required>
+            <option value="" disabled selected>Marital Status</option>
+            <option value="Married">Married</option>
+            <option value="Single">Single</option>
+        </select>
+
+        <!-- Loan Purpose -->
+        <select name="Loan_Purpose" required>
+            <option value="" disabled selected>Loan Purpose</option>
+            <option value="Personal">Personal</option>
+            <option value="Car">Car</option>
+            <option value="Business">Business</option>
+            <option value="Home">Home</option>
+            <option value="Education">Education</option>
+        </select>
+
+        <!-- Property Area -->
+        <select name="Property_Area" required>
+            <option value="" disabled selected>Property Area</option>
+            <option value="Urban">Urban</option>
+            <option value="Semiurban">Semiurban</option>
+            <option value="Rural">Rural</option>
+        </select>
+
+        <!-- Education Level -->
+        <select name="Education_Level" required>
+            <option value="" disabled selected>Education Level</option>
+            <option value="Not Graduate">Not Graduate</option>
+            <option value="Graduate">Graduate</option>
+        </select>
+
+        <!-- Gender -->
+        <select name="Gender" required>
+            <option value="" disabled selected>Gender</option>
+            <option value="Female">Female</option>
+            <option value="Male">Male</option>
+        </select>
+
+        <!-- Employer Category -->
+        <select name="Employer_Category" required>
+            <option value="" disabled selected>Employer Category</option>
+            <option value="Private">Private</option>
+            <option value="Government">Government</option>
+            <option value="Unemployed">Unemployed</option>
+            <option value="MNC">MNC</option>
+            <option value="Business">Business</option>
+        </select>
+
+        <button type="submit">Predict</button>
+    </form>
+
+    <div class="result">
+        {{ prediction_text }}
+    </div>
+</div>
+```
+
+</body>
+</html>
